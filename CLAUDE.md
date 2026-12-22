@@ -14,7 +14,7 @@
 
 - 型の見分け方は SKILL.md と patterns.md に同じ項目がある。「次の N 点」の数と項目は両方で揃える（構造は 9 点、文体は 6 点、用語は 4 つ、事実とのずれは 2 点）
 - patterns.md の節を足したら、目次も直す。型を足したら、「型 10 種」の数（SKILL.md の手順 2 と、この CLAUDE.md の構成）も直す。「読み手の疑問に答えない文」は節だが型ではないので、10 種に数えない
-- 観点を足したら、SKILL.md の「出す前の確認」と、patterns.md の例も足す。直してはいけない場合は、patterns.md の「直さずに残す例」に足す
+- 観点を足したら、patterns.md の例も足す。SKILL.md には、同じ決まりをまとめ直す確認の節や表を置かない（呼ぶたびに全文が文脈へ入るため）。直してはいけない場合は、patterns.md の「直さずに残す例」に足す
 - patterns.md の例は「前」と「後」の 2 行で書く。「文脈」の行は、必要な例にだけ付ける。「直さずに残す例」の節だけは「原文」と「判断」で書く
 - 担当範囲の説明は、SKILL.md（description と「前提と担当範囲」）、README の「何をするか」、plugin.json の description にある。範囲を変えたら全部揃える。marketplace.json の description は、トップレベルと plugins の項目の 2 か所にあるが、担当範囲を述べない概要なので、範囲を変えても揃えない
 
@@ -43,6 +43,7 @@
 - 結果は `plugins/suikou/evals/results/` に出る（`claude plugin eval --help` による）。git には入らない（`.gitignore` の `**/evals/results/`）。worktree を消すと、結果も一緒に消える
 - worktree を消す前に、`git -C <worktree> status --short --ignored` で、gitignore 済みのファイルがないかを見る。評価を回した worktree は、最後の実行が終わってから `plugins/suikou/evals/results/` を scratchpad へ `cp -R` し、`ls` で `aggregate-result.json` が写っているかを確かめてから消す。途中で一度写しても、そのあとの実行は写っていない。PR や Issue に書く数字は、消す前に `aggregate-result.json` から取る
 - ケースを足す・変えるときは、PR を出す前に、そのケースだけ `--case <ケース名> --runs 2 --no-publish` で回す。2 ケースを 1 回ずつ回した観測では、1 ケースが 2 分前後、$0.3 前後だった
+- `--judge-model sonnet` を付けると、採点の費用が大きく増える。12 基準と 9 基準の 2 ケースを回した観測では、1 回の実行が $2.6〜4.6 で、ほとんどが採点の分だった。`--max-cost-usd` は走り出した実行を止めず、$4 の指定で $13.25 かかった。先に 1 ケースを `--runs 1` で回して単価を測る
 - 規則の効果を確かめるケースは、書く前にスキルなしの出力を見る。スキルなしでも通る入力は、規則の効果を区別できない。結果の差（Δ）が 0 以下のケースは、入力を作り直す。全アームで通っても、差が 0 なら区別できていない
 - SKILL.md や patterns.md を変えたときは、関係しそうなケースを回し、スコア・差・回数を PR 説明文に書く
 - 採点の判定の理由は、結果に残らない（票だけが残る）。grader が落ちた原因は、`--keep-temp` を付けて回し直し、出力と grader の文を 1 文ずつ突き合わせて確かめる（`--keep-temp` は、実行の出力にある案内による）
